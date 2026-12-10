@@ -474,6 +474,26 @@
             50%      { box-shadow: 0 10px 36px rgba(238, 9, 121, 0.7); }
         }
 
+        /* Khi đến giao thừa: cả khung hiện lời chúc */
+        .countdown.done .countdown-title,
+        .countdown.done .countdown-timer { display: none; }
+        .countdown.done { padding: 56px 20px 40px; }
+        .countdown.done .countdown-sentence { margin: 0; padding: 0; border: 0; }
+        .greet-main {
+            display: block;
+            color: var(--tet-gold);
+            font-size: 2.4em;
+            font-weight: 800;
+            line-height: 1.3;
+            text-shadow: 0 2px 14px rgba(255, 215, 0, 0.6);
+            animation: greetPulse 1.6s ease-in-out infinite;
+        }
+        .greet-sub { display: block; margin-top: 10px; font-size: 1.15em; }
+        @keyframes greetPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.05); }
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .header {
@@ -603,7 +623,7 @@
             <div class="card-icon">📔</div>
             <div class="card-content">
                 <h3>NHẬT KÝ CỦA TÔI</h3>
-                <p>Nếu sau này tôi còn sống, tôi sẽ viết lên đâu nếu có cơ hội</p>
+                <p>Nếu sau này tôi còn sống, tôi sẽ viết lên đây nếu có cơ hội</p>
             </div>
             <span class="card-link">Mở →</span>
         </a>
@@ -865,21 +885,12 @@
                 if (isDone) return;
                 isDone = true;
 
-                // Khung số -> 0
-                elDays.textContent    = '0';
-                elHours.textContent   = '00';
-                elMinutes.textContent = '00';
-                elSeconds.textContent = '00';
-
-                // Tiêu đề -> lời chúc
-                if (elTitle) {
-                    elTitle.textContent = '🎉 Chúc Mừng Năm Mới Đinh Mùi 2027! 🎉';
-                }
-
-                // Câu mô tả -> lời chúc
+                // Ẩn các ô số, hiện lời chúc ngay trên khung
+                document.querySelector('.countdown').classList.add('done');
                 if (elSentence) {
                     elSentence.innerHTML =
-                        '🎊 Giao thừa đã đến — Chúc Mừng Năm Mới Đinh Mùi 2027, Vạn Sự Như Ý! 🎊';
+                        '<span class="greet-main">🎉 Chúc Mừng Năm Mới 🎉</span>' +
+                        '<span class="greet-sub">Đinh Mùi 2027 — Vạn Sự Như Ý!</span>';
                 }
                 return;
             }
