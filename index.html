@@ -456,24 +456,6 @@
         .card:nth-child(5) { animation-delay: 0.5s; }
         .card:nth-child(6) { animation-delay: 0.6s; }
 
-        /* Thẻ đặc biệt: Nhật Ký Của Tôi */
-        .card.card-diary {
-            background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
-            border: 2px solid #ffd700;
-            box-shadow: 0 10px 28px rgba(238, 9, 121, 0.35);
-            margin-bottom: 48px;
-            animation: appear 0.6s ease-out backwards, diaryGlow 2.4s ease-in-out 0.6s infinite;
-        }
-        .card.card-diary:hover { filter: brightness(1.07); }
-        .card.card-diary h3 { color: #fff; font-size: 1.25em; font-weight: 800; }
-        .card.card-diary p { color: #fff; }
-        .card.card-diary .card-link { background: #fff; color: #c2065f; }
-
-        @keyframes diaryGlow {
-            0%, 100% { box-shadow: 0 10px 28px rgba(238, 9, 121, 0.35); }
-            50%      { box-shadow: 0 10px 36px rgba(238, 9, 121, 0.7); }
-        }
-
         /* Khi đến giao thừa: cả khung hiện lời chúc */
         .countdown.done .countdown-title,
         .countdown.done .countdown-timer { display: none; }
@@ -618,15 +600,6 @@
 
     <!-- Main Content -->
     <div class="container">
-        <!-- Liên kết đặc biệt: Nhật Ký -->
-        <a href="https://nhut990.github.io/note/" class="card card-diary">
-            <div class="card-icon">📔</div>
-            <div class="card-content">
-                <h3>NHẬT KÝ CỦA TÔI</h3>
-                <p>Nếu sau này tôi còn sống, tôi sẽ viết lên đây nếu có cơ hội</p>
-            </div>
-            <span class="card-link">Mở →</span>
-        </a>
         <!-- Category: Multimedia -->
         <section class="category">
             <h2 class="category-title">🎵 Âm Thanh & Đa Phương Tiện</h2>
